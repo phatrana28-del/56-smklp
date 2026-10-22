@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="th">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<meta name="theme-color" content="#09000f">  
+<title>PC ZONE | Digital Store</title>  
+<style>  
+:root {  
+    --bg:#08060d;  
+    --card:#15101d;  
+    --purple:#a855f7;  
+    --blue:#00d9ff;  
+    --pink:#ff35d3;  
+    --text:#fff;  
+    --muted:#aaa0b8;  
+    --border:#342343;  
+}  
+  
+* {  
+    box-sizing:border-box;  
+}  
+  
+body {  
+    margin:0;  
+    color:var(--text);  
+    background: linear-gradient(-45deg, #08060d, #1a0b2e, #09152a, #200826);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    font-family:Arial,Tahoma,sans-serif;  
+    min-height: 100vh;
+}  
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+  
+button,input,textarea,select {  
+    font:inherit;  
+}  
+  
+button,a {  
+    -webkit-tap-highlight-color:transparent;  
+}  
+  
+button {  
+    cursor:pointer;  
+}  
+  
+a {  
+    color:white;  
+    text-decoration:none;  
+}  
+  
+header {  
+    position:sticky;  
+    top:0;  
+    z-index:10;  
+    background:#090611ee;  
+    backdrop-filter:blur(14px);  
+    border-bottom:1px solid var(--border);  
+}  
+  
+.nav {  
+    max-width:1150px;  
+    margin:auto;  
+    padding:12px 18px;  
+    display:flex;  
+    align-items:center;  
+    justify-content:space-between;  
+    gap:12px;  
+}  
+  
+.logo {  
+    display:flex;  
+    align-items:center;  
+    gap:10px;  
+    font-weight:900;  
+    font-size:22px;  
+}  
+  
+.logo img {  
+    width:46px;  
+    height:46px;  
+    border-radius:13px;  
+    object-fit:cover;  
+    border:2px solid var(--purple);  
+    box-shadow: 0 0 10px var(--purple);
+}  
+  
+.container {  
+    width:min(1150px,100%);  
+    padding:22px 16px 55px;  
+    margin:auto;  
+}  
+  
+.btn {  
+    padding:11px 15px;  
+    border-radius:11px;  
+    border:1px solid var(--border);  
+    color:white;  
+    background:#21152e;  
+    font-weight:bold;  
+    transition: all 0.2s ease;
+}  
+  
+.btn:hover {  
+    border-color:var(--blue);  
+    transform: translateY(-2px);
+}  
+  
+.btn-primary {  
+    border:0;  
+    color:white;  
+    background:linear-gradient(110deg,#8b2cff,#d02aff,#087fff);  
+    box-shadow:0 0 20px #a855f733;  
+}  
+
+.btn-primary:hover {
+    box-shadow:0 0 25px #a855f777;
+}
+  
+.btn-danger {  
+    background:#4b1025;  
+    border-color:#a51e4c;  
+}  
+  
+.btn-block {  
+    width:100%;  
+    margin-top:8px;  
+}  
+  
+.hero {  
+    min-height:280px;  
+    padding:35px 25px;  
+    border:1px solid #60318a;  
+    border-radius:22px;  
+    background:  
+        linear-gradient(90deg,#090611f5,#09061191),  
+        url("pc-zone.png") center/cover;  
+    display:flex;  
+    flex-direction:row;  
+    align-items:center;
+    justify-content:space-between;  
+    gap:20px;
+    overflow:hidden;  
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+}  
+
+.hero-profile {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    border: 3px solid var(--blue);
+    box-shadow: 0 0 20px var(--blue);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #21132f;
+}
+  
+.badge {  
+    color:var(--blue);  
+    font-size:12px;  
+    font-weight:bold;  
+    letter-spacing:2px;  
+}  
+  
+h1 {  
+    font-size:clamp(30px,6vw,54px);  
+    line-height:1.12;  
+    margin:10px 0;  
+}  
+  
+.gradient-text {  
+    background:linear-gradient(90deg,#d76bff,#00d9ff);  
+    -webkit-background-clip:text;  
+    background-clip:text;  
+    color:transparent;  
+}  
+  
+.hero p {  
+    color:#d2c6de;  
+    line-height:1.8;  
+    max-width:600px;  
+}  
+  
+.banner {  
+    margin-top:18px;  
+    padding:20px;  
+    border-radius:17px;  
+    background:linear-gradient(110deg,#301044,#11142b);  
+    border:1px solid #593278;  
+}  
+  
+.stats {  
+    display:grid;  
+    grid-template-columns:repeat(4,minmax(0,1fr));  
+    gap:12px;  
+    margin-top:18px;  
+}  
+  
+.stat {  
+    background:var(--card);  
+    border:1px solid var(--border);  
+    border-radius:15px;  
+    padding:16px;  
+    min-width:0;  
+}  
+  
+.stat strong {  
+    display:block;  
+    color:var(--blue);  
+    font-size:22px;  
+    overflow-wrap:anywhere;  
+}  
+  
+.stat small {  
+    color:var(--muted);  
+}  
+  
+.section {  
+    margin-top:38px;  
+    scroll-margin-top:85px;  
+}  
+  
+.section h2 {  
+    font-size:25px;  
+}  
+  
+.section h2 span {  
+    color:var(--purple);  
+}  
+  
+.shortcuts {  
+    display:grid;  
+    grid-template-columns:repeat(4,minmax(0,1fr));  
+    gap:12px;  
+}  
+  
+.shortcut {  
+    display:block;  
+    background:var(--card);  
+    border:1px solid var(--border);  
+    border-radius:15px;  
+    padding:18px;  
+}  
+  
+.shortcut:hover {  
+    border-color:var(--purple);  
+}  
+  
+.shortcut .icon {  
+    font-size:28px;  
+    color:var(--blue);  
+}  
+  
+.shortcut strong {  
+    display:block;  
+    margin-top:10px;  
+}  
+  
+.shortcut small {  
+    display:block;  
+    color:var(--muted);  
+    margin-top:6px;  
+}  
+  
+.products {  
+    display:grid;  
+    grid-template-columns:repeat(4,minmax(0,1fr));  
+    gap:14px;  
+}  
+  
+.product {  
+    min-width:0;  
+    overflow:hidden;  
+    background:linear-gradient(150deg,#1c1427,#0d0a13);  
+    border:1px solid var(--border);  
+    border-radius:17px;  
+    transition: transform 0.2s ease;
+}  
+
+.product:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+}  
+  
+.product img {  
+    width:100%;  
+    height:175px;  
+    object-fit:cover;  
+    background:#21132f;  
+    display:block;  
+}  
+  
+.product-body {  
+    padding:14px;  
+}  
+  
+.product h3 {  
+    overflow-wrap:anywhere;  
+    margin:0 0 10px;  
+}  
+  
+.product p {  
+    color:var(--muted);  
+    font-size:13px;  
+    line-height:1.7;  
+    overflow-wrap:anywhere;  
+}  
+  
+.price {  
+    color:var(--blue);  
+    font-size:22px;  
+    font-weight:bold;  
+    margin:12px 0;  
+}  
+  
+.admin-panel {  
+    display:none;  
+    background:#1b1027;  
+    border:1px solid var(--purple);  
+    border-radius:17px;  
+    padding:18px;  
+    margin-bottom:20px;  
+}  
+  
+.admin-on .admin-panel {  
+    display:block;  
+}  
+  
+.field {  
+    margin:12px 0;  
+}  
+  
+label {  
+    display:block;  
+    font-size:13px;  
+    color:#c7b7d6;  
+    margin-bottom:7px;  
+}  
+  
+input,textarea,select {  
+    width:100%;  
+    padding:12px;  
+    border:1px solid #473454;  
+    border-radius:10px;  
+    background:#0b0810;  
+    color:white;  
+}  
+  
+textarea {  
+    min-height:85px;  
+    resize:vertical;  
+}  
+  
+hr {  
+    border:0;  
+    border-top:1px solid var(--border);  
+    margin:20px 0;  
+}  
+  
+.modal {  
+    display:none;  
+    position:fixed;  
+    inset:0;  
+    z-index:30;  
+    background:#000d;  
+    padding:15px;  
+    align-items:center;  
+    justify-content:center;  
+}  
+  
+.modal.show {  
+    display:flex;  
+}  
+  
+.dialog {  
+    width:100%;  
+    max-width:550px;  
+    max-height:90vh;  
+    overflow:auto;  
+    padding:22px;  
+    border-radius:18px;  
+    border:1px solid #563474;  
+    background:#120d1b;  
+}  
+  
+.dialog h2 {  
+    margin-top:0;  
+}  
+  
+.dialog p {  
+    color:#c2b5cf;  
+    line-height:1.7;  
+    overflow-wrap:anywhere;  
+}  
+  
+.dialog-actions {  
+    display:flex;  
+    gap:9px;  
+    flex-wrap:wrap;  
+    margin-top:15px;  
+}  
+  
+.dialog-actions button {  
+    flex:1;  
+}  
+  
+.notice {  
+    padding:13px;  
+    background:#21132f;  
+    border:1px solid var(--purple);  
+    border-radius:12px;  
+    margin:12px 0;  
+    overflow-wrap:anywhere;  
+    white-space: pre-wrap;
+}  
+
+.link-box {
+    background: #090611;
+    border: 1px solid var(--blue);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 8px;
+    word-break: break-all;
+    color: var(--blue);
+}
+  
+.order-item {  
+    padding:14px;  
+    border:1px solid var(--border);  
+    border-radius:12px;  
+    margin-top:10px;  
+    background:#0d0913;  
+    overflow-wrap:anywhere;  
+}  
+
+.img-preview {
+    width: 100%;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    margin-top: 8px;
+    display: none;
+    background: #000;
+}
+  
+footer {  
+    border-top:1px solid var(--border);  
+    background:#090611;  
+    text-align:center;  
+    padding:30px 15px;  
+    color:var(--muted);  
+}  
+  
+footer img {  
+    width:80px;  
+    height:80px;  
+    object-fit:cover;  
+    border-radius:20px;  
+    background: #21132f;
+}  
+  
+@media(max-width:850px) {  
+    .products { grid-template-columns:repeat(2,minmax(0,1fr)); }  
+    .shortcuts { grid-template-columns:repeat(2,minmax(0,1fr)); }  
+    .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }  
+    .hero { flex-direction: column-reverse; text-align: center; }
+}  
+  
+@media(max-width:420px) {  
+    .nav { padding:10px; }  
+    .logo { font-size:17px; }  
+    .logo img { width:38px; height:38px; }  
+    .hero { padding:24px 17px; }  
+    .product img { height:130px; }  
+    .product-body { padding:10px; }  
+}  
+</style>  
+</head>  
+<body>  
+
+<header>  
+    <div class="nav">  
+        <a href="#" class="logo">  
+            <img id="navLogoImg" src="" alt="PC ZONE">  
+            <span>PC ZONE</span>  
+        </a>  
+        <button class="btn" onclick="openLogin()">⚙️ แอดมิน</button>  
+    </div>
+</header>  
+
+<main class="container">  
+
+<!-- แผงควบคุมผู้ดูแล -->  
+<section class="admin-panel">  
+    <h2>🛠️ แผงควบคุม PC ZONE</h2>  
+    <p>จัดการสินค้า ยอดเงิน รูปปกร้าน และคำสั่งซื้อได้ง่ายๆ</p>  
+
+    <button class="btn btn-primary" onclick="openSettings()">⚙️ ตั้งค่าเว็บไซต์ / เปลี่ยนรูปโปรไฟล์ร้าน</button>  
+    <button class="btn" onclick="openProductEditor()">＋ เพิ่มสินค้า</button>  
+    <button class="btn" onclick="showOrders()">🧾 ประวัติคำสั่งซื้อ</button>  
+    <button class="btn" onclick="showWalletEditor()">💰 จัดการกระเป๋าเงิน</button>  
+    <button class="btn" onclick="logout()">ออกจากระบบ</button>  
+</section>  
+
+<!-- หน้าแรก Hero Banner -->  
+<section class="hero">  
+    <div>
+        <span class="badge" id="heroBadge">★ PC ZONE OFFICIAL</span>  
+        <h1>WELCOME TO<br><span class="gradient-text" id="heroName">PC ZONE</span></h1>  
+        <p id="heroDesc">ร้านค้าดิจิทัลรวมสคริปต์และไอเทมสุดพิเศษ สั่งซื้อง่าย ได้ของทันทีไม่ต้องรอ!</p>  
+        <div>  
+            <button class="btn btn-primary" onclick="goProducts()">🛒 เลือกซื้อสินค้า</button>  
+            <button class="btn" onclick="goContacts()">ติดต่อร้าน</button>  
+        </div>  
+    </div>
+    <img id="heroProfileImg" src="" alt="PC ZONE Profile" class="hero-profile">
+</section>  
+
+<!-- แบนเนอร์ -->  
+<section class="banner">  
+    <h2 id="bannerTitle">PC ZONE DIGITAL STORE</h2>  
+    <p id="bannerDesc">ระบบส่งมอบสินค้าอัตโนมัติ 24 ชม. ปลอดภัย เชื่อถือได้</p>  
+</section>  
+
+<!-- สถิติ -->  
+<section class="stats">  
+    <div class="stat">  
+        <strong id="visitorCount">17,000,000+</strong>  
+        <small>ยอดผู้เข้าชมร้าน</small>  
+    </div>  
+    <div class="stat">  
+        <strong id="productCount">0</strong>  
+        <small>รายการสินค้า</small>  
+    </div>  
+    <div class="stat">  
+        <strong id="walletDisplay">฿2,100</strong>  
+        <small>กระเป๋าเงินในเว็บ</small>  
+    </div>  
+    <div class="stat">  
+        <strong style="color:#00ff88;">ONLINE</strong>  
+        <small>ระบบพร้อมทำงาน</small>  
+    </div>  
+</section>  
+
+<!-- ติดต่อ -->  
+<section class="section" id="contacts">  
+    <h2><span>ติดต่อ</span> PC ZONE</h2>  
+    <div class="shortcuts">  
+        <a class="shortcut" href="https://www.instagram.com/taweiopp__17/" target="_blank" rel="noopener">  
+            <div class="icon">◎</div>  
+            <strong>Instagram</strong>  
+            <small>กดเพื่อเข้าหน้าร้าน</small>  
+        </a>  
+        <a class="shortcut" href="https://discord.gg/QJJSaAyz" target="_blank" rel="noopener">  
+            <div class="icon">◉</div>  
+            <strong>Discord</strong>  
+            <small>เข้าร่วมชุมชน</small>  
+        </a>  
+        <a class="shortcut" href="#products" onclick="goProducts()">  
+            <div class="icon">▣</div>  
+            <strong>สินค้า</strong>  
+            <small>เลือกดูรายการสินค้า</small>  
+        </a>  
+        <a class="shortcut" href="#howto">  
+            <div class="icon">ⓘ</div>  
+            <strong>วิธีสั่งซื้อ</strong>  
+            <small>อ่านขั้นตอนการใช้งาน</small>  
+        </a>  
+    </div>  
+</section>  
+
+<!-- สินค้า -->  
+<section class="section" id="products">  
+    <h2><span>สินค้า</span> ทั้งหมด</h2>  
+    <p style="color:var(--muted)">เลือกดูรายละเอียดสินค้า กดสั่งซื้อรับคีย์และลิ้งก์ได้ทันที</p>  
+    <div class="products" id="productList"></div>  
+</section>  
+
+<!-- วิธีใช้งาน -->  
+<section class="section" id="howto">  
+    <h2>วิธี<span>สั่งซื้อ</span></h2>  
+    <div class="shortcuts">  
+        <div class="shortcut">  
+            <div class="icon">①</div>  
+            <strong>เลือกสินค้า</strong>  
+            <small>เลือกดูสินค้าที่คุณสนใจ</small>  
+        </div>  
+        <div class="shortcut">  
+            <div class="icon">②</div>  
+            <strong>กรอกชื่อ</strong>  
+            <small>ใส่ชื่อของคุณเพื่อยืนยัน</small>  
+        </div>  
+        <div class="shortcut">  
+            <div class="icon">③</div>  
+            <strong>กดซื้อสินค้า</strong>  
+            <small>ระบบจะตัดเงินในกระเป๋า</small>  
+        </div>  
+        <div class="shortcut">  
+            <div class="icon">④</div>  
+            <strong>รับของทันที!</strong>  
+            <small>เด้งรับลิ้งก์/คีย์ 5 ช่องทันที</small>  
+        </div>  
+    </div>  
+</section>
+
+</main>  
+
+<footer>  
+    <img id="footerLogoImg" src="" alt="PC ZONE">  
+    <h2>PC ZONE</h2>  
+    <p>ขอบคุณที่เข้ามาอุดหนุนร้านของเรา</p>  
+    <a class="btn btn-primary" href="https://www.instagram.com/taweiopp__17/" target="_blank" rel="noopener">◎ ติดต่อ Instagram</a>  
+    <p>© 2026 PC ZONE. All Rights Reserved.</p>
+</footer>  
+
+<!-- โมดอล เข้าสู่ระบบ -->  
+<div class="modal" id="loginModal">  
+    <div class="dialog">  
+        <h2>🔐 เข้าสู่ระบบแอดมิน</h2>  
+        <div class="field">  
+            <label>ชื่อผู้ใช้</label>  
+            <input id="adminUsername" placeholder="ชื่อผู้ดูแล">  
+        </div>  
+        <div class="field">  
+            <label>รหัสผ่าน</label>  
+            <input id="adminPassword" type="password" placeholder="รหัสผ่าน">  
+        </div>  
+        <p id="loginError" style="color:#ff3559;"></p>  
+        <div class="dialog-actions">  
+            <button class="btn btn-primary" onclick="login()">เข้าสู่ระบบ</button>  
+            <button class="btn" onclick="closeModal('loginModal')">ยกเลิก</button>  
+        </div>  
+    </div>
+</div>  
+
+<!-- โมดอล ตั้งค่าเว็บไซต์ -->  
+<div class="modal" id="settingsModal">  
+    <div class="dialog">  
+        <h2>⚙️ ตั้งค่าเว็บไซต์ / รูปโปรไฟล์ร้าน</h2>  
+        <div class="field">  
+            <label>ชื่อร้าน</label>  
+            <input id="setName">  
+        </div>  
+        <div class="field">  
+            <label>รายละเอียดหน้าแรก</label>  
+            <textarea id="setDesc"></textarea>  
+        </div>  
+        <div class="field">  
+            <label>เปลี่ยนรูปโปรไฟล์/โลโก้ร้าน (อัปโหลดรูปภาพ)</label>  
+            <input id="setLogoFile" type="file" accept="image/*">  
+            <img id="logoPreview" class="img-preview">
+        </div>
+        <div class="dialog-actions">  
+            <button class="btn btn-primary" onclick="saveSettings()">บันทึก</button>  
+            <button class="btn" onclick="closeModal('settingsModal')">ปิด</button>  
+        </div>  
+    </div>
+</div>  
+
+<!-- โมดอล เพิ่ม/แก้ไขสินค้า -->  
+<div class="modal" id="productModal">  
+    <div class="dialog">  
+        <h2>🛍️ เพิ่ม / แก้ไขสินค้า</h2>  
+        <div class="field">  
+            <label>ชื่อสินค้า</label>  
+            <input id="pName">  
+        </div>  
+        <div class="field">  
+            <label>ราคา (บาท)</label>  
+            <input id="pPrice" type="number" min="0">  
+        </div>  
+        <div class="field">  
+            <label>รายละเอียดสินค้า</label>  
+            <textarea id="pDesc"></textarea>  
+        </div>  
+        <div class="field">  
+            <label>รูปสินค้า (เลือกไฟล์รูปภาพจากเครื่อง)</label>  
+            <input id="pImage" type="file" accept="image/*">  
+            <img id="pImgPreview" class="img-preview">
+        </div>  
+        
+        <hr>
+        <h3 style="color:var(--blue);margin-top:0;">🔗 ลิ้งก์ / คีย์สินค้าที่ลูกค้าจะได้รับ (5 ช่อง)</h3>
+        <div class="field"><label>ช่องที่ 1</label><input id="pLink1" placeholder="วางลิ้งก์หรือคีย์สินค้าช่องที่ 1"></div>
+        <div class="field"><label>ช่องที่ 2</label><input id="pLink2" placeholder="วางลิ้งก์หรือคีย์สินค้าช่องที่ 2"></div>
+        <div class="field"><label>ช่องที่ 3</label><input id="pLink3" placeholder="วางลิ้งก์หรือคีย์สินค้าช่องที่ 3"></div>
+        <div class="field"><label>ช่องที่ 4</label><input id="pLink4" placeholder="วางลิ้งก์หรือคีย์สินค้าช่องที่ 4"></div>
+        <div class="field"><label>ช่องที่ 5</label><input id="pLink5" placeholder="วางลิ้งก์หรือคีย์สินค้าช่องที่ 5"></div>
+
+        <div class="dialog-actions">  
+            <button class="btn btn-primary" onclick="saveProduct()">บันทึกสินค้า</button>  
+            <button class="btn" onclick="closeModal('productModal')">ยกเลิก</button>  
+        </div>  
+    </div>
+</div>  
+
+<!-- โมดอล รายละเอียดและซื้อสินค้า -->  
+<div class="modal" id="detailModal">  
+    <div class="dialog">  
+        <h2 id="detailName">รายละเอียดสินค้า</h2>  
+        <img id="detailImage" alt="" style="display:none;width:100%;max-height:220px;object-fit:contain;border-radius:12px;margin-bottom:10px;">  
+        <p id="detailDesc"></p>  
+        <div class="price" id="detailPrice"></div>  
+
+        <div class="field">  
+            <label>ชื่อผู้สั่งซื้อ</label>  
+            <input id="buyerName" maxlength="80" placeholder="กรอกชื่อของคุณ">  
+        </div>  
+
+        <div class="notice">  
+            <strong>💰 ยอดเงินในกระเป๋าของคุณ:</strong>  
+            <span id="buyerWallet">฿2,100</span>  
+        </div>  
+
+        <p id="orderMessage" style="color:#ff3559;"></p>  
+
+        <div class="dialog-actions">  
+            <button class="btn btn-primary" onclick="placeOrder()">🛒 ยืนยันสั่งซื้อรับของทันที</button>  
+            <button class="btn" onclick="closeModal('detailModal')">ยกเลิก</button>  
+        </div>  
+    </div>
+</div>  
+
+<!-- โมดอล แจ้งเตือนได้รับสินค้าทันที -->  
+<div class="modal" id="noticeModal">  
+    <div class="dialog">  
+        <h2>🎉 สั่งซื้อสำเร็จ! รับสินค้าทันที</h2>  
+        <div class="notice" id="noticeText"></div>  
+        <div id="deliveredLinksArea"></div>
+        <button class="btn btn-primary btn-block" onclick="closeModal('noticeModal')">ตกลง / ปิดหน้าต่าง</button>  
+    </div>
+</div>  
+
+<!-- โมดอล จัดการกระเป๋าเงิน -->  
+<div class="modal" id="walletModal">  
+    <div class="dialog">  
+        <h2>💰 จัดการกระเป๋าเงิน</h2>  
+        <div class="price" id="walletModalBalance">฿2,100</div>  
+        <div class="field">  
+            <label>ตั้งยอดเงินใหม่ (บาท)</label>  
+            <input id="walletInput" type="number" min="0">  
+        </div>  
+        <div class="dialog-actions">  
+            <button class="btn btn-primary" onclick="adminSetWallet()">บันทึกยอดเงิน</button>  
+            <button class="btn" onclick="closeModal('walletModal')">ปิด</button>  
+        </div>  
+    </div>
+</div>  
+
+<!-- โมดอล ประวัติคำสั่งซื้อ -->  
+<div class="modal" id="ordersModal">  
+    <div class="dialog">  
+        <h2>🧾 ประวัติคำสั่งซื้อทั้งหมด</h2>  
+        <div id="ordersList"></div>  
+        <button class="btn btn-block" onclick="closeModal('ordersModal')">ปิด</button>  
+    </div>
+</div>  
+
+<script>  
+"use strict";  
+  
+const ADMIN_USERNAME = "12";  
+const ADMIN_PASSWORD = "109";  
+  
+const STORAGE = {  
+    settings: "pczone_settings_v4",  
+    products: "pczone_products_v4",  
+    wallet: "pczone_wallet_v4",  
+    orders: "pczone_orders_v4"  
+};  
+  
+let isAdmin = false;  
+let editingId = null;  
+let selectedProductId = null;  
+
+// โลโก้และรูปโปรไฟล์สำรอง SVG สวยงาม
+const DEFAULT_LOGO = "data:image/svg+xml," + encodeURIComponent(`
+    <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+        <rect width="100%" height="100%" fill="#15101d"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#a855f7" stroke-width="8"/>
+        <text x="50%" y="55%" text-anchor="middle" font-size="32" font-weight="900" fill="#00d9ff" font-family="sans-serif">PC</text>
+    </svg>
+`);
+
+let settings = load(STORAGE.settings, {  
+    name: "PC ZONE",  
+    badge: "★ PC ZONE OFFICIAL",  
+    desc: "ร้านค้าดิจิทัลรวมสคริปต์และไอเทมสุดพิเศษ สั่งซื้อง่าย ได้ของทันทีไม่ต้องรอ!",  
+    bannerTitle: "PC ZONE DIGITAL STORE",  
+    bannerDesc: "ระบบส่งมอบสินค้าอัตโนมัติ 24 ชม. ปลอดภัย เชื่อถือได้",
+    logoImage: ""
+});  
+  
+let products = load(STORAGE.products, [  
+    {  
+        id: 1,  
+        name: "สคริปต์ PC ZONE VIP",  
+        price: 50,  
+        desc: "สคริปต์ใช้งานง่าย ฟังก์ชั่นครบ ปลอดภัย 100%",  
+        image: "",  
+        links: ["https://link1.com", "KEY-ABC-123", "", "", ""]  
+    }  
+]);  
+
+let walletBalance = load(STORAGE.wallet, 2100);  
+let orders = load(STORAGE.orders, []);  
+  
+function load(key, fallback) {  
+    try {  
+        const value = localStorage.getItem(key);  
+        return value === null ? fallback : JSON.parse(value);  
+    } catch (error) {  
+        return fallback;  
+    }  
+}  
+  
+function persist(key, value) {  
+    try {  
+        localStorage.setItem(key, JSON.stringify(value));  
+        return true;  
+    } catch (error) {  
+        alert("พื้นที่จัดเก็บความจำเบราว์เซอร์เต็ม กรุณาใช้นามสกุลรูปที่ไฟล์เล็กลง");  
+        return false;  
+    }  
+}  
+  
+function closeModal(id) {  
+    document.getElementById(id).classList.remove("show");  
+}  
+  
+function openLogin() {  
+    document.getElementById("adminUsername").value = "";  
+    document.getElementById("adminPassword").value = "";  
+    document.getElementById("loginError").textContent = "";  
+    document.getElementById("loginModal").classList.add("show");  
+}  
+  
+function login() {  
+    const u = document.getElementById("adminUsername").value;  
+    const p = document.getElementById("adminPassword").value;  
+  
+    if (u === ADMIN_USERNAME && p === ADMIN_PASSWORD) {  
+        isAdmin = true;  
+        document.body.classList.add("admin-on");  
+        closeModal("loginModal");  
+        renderProducts();  
+        alert("เข้าสู่ระบบแอดมินเรียบร้อยแล้ว");  
+    } else {  
+        document.getElementById("loginError").textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";  
+    }  
+}  
+  
+function logout() {  
+    isAdmin = false;  
+    document.body.classList.remove("admin-on");  
+    renderProducts();  
+}  
+
+function openSettings() {  
+    if (!isAdmin) return;  
+    document.getElementById("setName").value = settings.name;  
+    document.getElementById("setDesc").value = settings.desc;  
+    const preview = document.getElementById("logoPreview");
+    if (settings.logoImage) {
+        preview.src = settings.logoImage;
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+    }
+    document.getElementById("settingsModal").classList.add("show");  
+}  
+
+async function saveSettings() {  
+    if (!isAdmin) return;  
+    settings.name = document.getElementById("setName").value.trim() || "PC ZONE";  
+    settings.desc = document.getElementById("setDesc").value.trim();  
+    
+    const file = document.getElementById("setLogoFile").files[0];
+    if (file) {
+        try {
+            settings.logoImage = await compressAndReadImage(file);
+        } catch(e) {
+            alert("อ่านไฟล์รูปภาพโปรไฟล์ไม่สำเร็จ");
+        }
+    }
+
+    persist(STORAGE.settings, settings);  
+    applySettings();  
+    closeModal("settingsModal");  
+}  
+
+function applySettings() {  
+    document.getElementById("heroName").textContent = settings.name;  
+    document.getElementById("heroDesc").textContent = settings.desc;  
+    
+    const logoUrl = settings.logoImage || DEFAULT_LOGO;
+    document.getElementById("navLogoImg").src = logoUrl;
+    document.getElementById("heroProfileImg").src = logoUrl;
+    document.getElementById("footerLogoImg").src = logoUrl;
+}  
+
+function openProductEditor(id = null) {  
+    if (!isAdmin) return;  
+    editingId = id;  
+    const p = products.find(item => item.id === id);  
+  
+    document.getElementById("pName").value = p ? p.name : "";  
+    document.getElementById("pPrice").value = p ? p.price : "";  
+    document.getElementById("pDesc").value = p ? p.desc : "";  
+    document.getElementById("pImage").value = "";  
+
+    const preview = document.getElementById("pImgPreview");
+    if (p && p.image) {
+        preview.src = p.image;
+        preview.style.display = "block";
+    } else {
+        preview.style.display = "none";
+    }
+
+    const links = p && p.links ? p.links : ["", "", "", "", ""];
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById("pLink" + i).value = links[i-1] || "";
+    }
+  
+    document.getElementById("productModal").classList.add("show");  
+}  
+
+async function saveProduct() {  
+    if (!isAdmin) return;  
+    const name = document.getElementById("pName").value.trim();  
+    const price = Number(document.getElementById("pPrice").value);  
+    const desc = document.getElementById("pDesc").value.trim();  
+  
+    if (!name || price < 0) {  
+        alert("กรอกข้อมูลชื่อและราคาให้ถูกต้อง");  
+        return;  
+    }  
+
+    const links = [];
+    for (let i = 1; i <= 5; i++) {
+        links.push(document.getElementById("pLink" + i).value.trim());
+    }
+  
+    const old = products.find(p => p.id === editingId);  
+    let imageUrl = old ? old.image : "";
+
+    const file = document.getElementById("pImage").files[0];  
+    if (file) {  
+        try { 
+            imageUrl = await compressAndReadImage(file); 
+        } catch (e) {
+            alert("อัปโหลดรูปภาพไม่สำเร็จ กรุณาลองใช้รูปอื่น");
+            return;
+        }  
+    }  
+
+    const product = {  
+        id: editingId || Date.now(),  
+        name, price, desc,  
+        image: imageUrl,  
+        links: links
+    };  
+  
+    const updated = editingId  
+        ? products.map(p => p.id === editingId ? product : p)  
+        : [product, ...products];  
+  
+    if (persist(STORAGE.products, updated)) {
+        products = updated;  
+        renderProducts();  
+        closeModal("productModal");  
+    }
+}  
+
+function deleteProduct(id) {  
+    if (!isAdmin || !confirm("ยืนยันการลบสินค้า?")) return;  
+    products = products.filter(p => p.id !== id);  
+    persist(STORAGE.products, products);  
+    renderProducts();  
+}  
+
+function renderProducts() {  
+    const list = document.getElementById("productList");  
+    list.replaceChildren();  
+    document.getElementById("productCount").textContent = products.length;  
+  
+    products.forEach(product => {  
+        const card = document.createElement("article");  
+        card.className = "product";  
+  
+        const img = document.createElement("img");  
+        img.src = product.image || makePlaceholder();  
+        card.appendChild(img);  
+  
+        const body = document.createElement("div");  
+        body.className = "product-body";  
+  
+        const title = document.createElement("h3");  
+        title.textContent = product.name;  
+  
+        const desc = document.createElement("p");  
+        desc.textContent = product.desc;  
+  
+        const price = document.createElement("div");  
+        price.className = "price";  
+        price.textContent = "฿" + Number(product.price).toLocaleString("th-TH");  
+  
+        const buy = document.createElement("button");  
+        buy.className = "btn btn-primary btn-block";  
+        buy.textContent = "🛒 ซื้อสินค้า";  
+        buy.onclick = () => showProductDetails(product.id);  
+  
+        body.append(title, desc, price, buy);  
+  
+        if (isAdmin) {  
+            const edit = document.createElement("button");  
+            edit.className = "btn btn-block";  
+            edit.textContent = "✏️ แก้ไขสินค้า";  
+            edit.onclick = () => openProductEditor(product.id);  
+  
+            const remove = document.createElement("button");  
+            remove.className = "btn btn-danger btn-block";  
+            remove.textContent = "🗑️ ลบสินค้า";  
+            remove.onclick = () => deleteProduct(product.id);  
+  
+            body.append(edit, remove);  
+        }  
+  
+        card.appendChild(body);  
+        list.appendChild(card);  
+    });  
+}  
+
+function makePlaceholder() {  
+    return "data:image/svg+xml," + encodeURIComponent(`  
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="250">  
+            <rect width="100%" height="100%" fill="#21132f"/>  
+            <text x="50%" y="50%" text-anchor="middle" font-size="40" font-weight="bold" fill="#00d9ff">PC ZONE</text>  
+        </svg>  
+    `);  
+}  
+
+function showProductDetails(id) {  
+    const product = products.find(p => p.id === id);  
+    if (!product) return;  
+    selectedProductId = id;  
+  
+    document.getElementById("detailName").textContent = product.name;  
+    document.getElementById("detailDesc").textContent = product.desc;  
+    document.getElementById("detailPrice").textContent = "฿" + Number(product.price).toLocaleString("th-TH");  
+  
+    const image = document.getElementById("detailImage");  
+    if (product.image) {  
+        image.src = product.image;  
+        image.style.display = "block";  
+    } else {  
+        image.style.display = "none";  
+    }  
+  
+    document.getElementById("buyerName").value = "";  
+    document.getElementById("orderMessage").textContent = "";  
+    updateWalletDisplay();  
+    document.getElementById("detailModal").classList.add("show");  
+}  
+
+function placeOrder() {  
+    const product = products.find(p => p.id === selectedProductId);  
+    if (!product) return;  
+  
+    const buyer = document.getElementById("buyerName").value.trim();  
+    if (!buyer) {  
+        alert("กรุณากรอกชื่อผู้สั่งซื้อ");  
+        return;  
+    }  
+  
+    const price = Number(product.price);  
+    if (walletBalance < price) {  
+        document.getElementById("orderMessage").textContent = "ยอดเงินในกระเป๋าไม่พอ กรุณาติดต่อแอดมินเพื่อเติมเงิน";  
+        return;  
+    }  
+  
+    walletBalance -= price;  
+    persist(STORAGE.wallet, walletBalance);  
+  
+    const nowTime = new Date().toLocaleString("th-TH");
+    const order = {  
+        id: Date.now(),  
+        buyer,  
+        product: product.name,  
+        price,  
+        time: nowTime,  
+        links: product.links || []
+    };  
+  
+    orders.push(order);  
+    persist(STORAGE.orders, orders);  
+  
+    closeModal("detailModal");  
+    updateWalletDisplay();  
+
+    document.getElementById("noticeText").textContent =  
+        `🎉 ขอบคุณที่สั่งซื้อสินค้ากับ PC ZONE!\n` +  
+        `👤 ชื่อลูกค้า: ${order.buyer}\n` +  
+        `📦 สินค้า: ${order.product}\n` +  
+        `💵 ราคา: ฿${order.price.toLocaleString("th-TH")}\n` +  
+        `⏰ เวลาสั่งซื้อ: ${order.time}\n` +  
+        `----------------------------------------\n` +  
+        `🎁 รายการลิ้งก์/คีย์สินค้าของคุณ (รับได้ทันทีด้านล่าง):`;  
+
+    const linksContainer = document.getElementById("deliveredLinksArea");
+    linksContainer.innerHTML = "";
+
+    let hasLink = false;
+    if (order.links && order.links.length > 0) {
+        order.links.forEach((link, idx) => {
+            if (link) {
+                hasLink = true;
+                const box = document.createElement("div");
+                box.className = "link-box";
+                box.innerHTML = `<strong>ช่องที่ ${idx+1}:</strong> ${link}`;
+                linksContainer.appendChild(box);
+            }
+        });
+    }
+
+    if (!hasLink) {
+        linksContainer.innerHTML = "<div class='link-box'>สินค้าชิ้นนี้ไม่มีลิ้งก์แนบไว้ กรุณาติดต่อแอดมิน</div>";
+    }
+  
+    document.getElementById("noticeModal").classList.add("show");  
+}  
+
+function updateWalletDisplay() {  
+    const text = "฿" + Number(walletBalance).toLocaleString("th-TH");  
+    document.getElementById("walletDisplay").textContent = text;  
+    document.getElementById("buyerWallet").textContent = text;  
+    document.getElementById("walletModalBalance").textContent = text;  
+}  
+
+function showWalletEditor() {  
+    if (!isAdmin) return;  
+    document.getElementById("walletInput").value = walletBalance;  
+    document.getElementById("walletModal").classList.add("show");  
+}  
+
+function adminSetWallet() {  
+    if (!isAdmin) return;  
+    const val = Number(document.getElementById("walletInput").value);  
+    if (val < 0) return;  
+    walletBalance = val;  
+    persist(STORAGE.wallet, walletBalance);  
+    updateWalletDisplay();  
+    closeModal("walletModal");  
+    alert("ปรับยอดเงินเรียบร้อยแล้ว");  
+}  
+
+function showOrders() {  
+    if (!isAdmin) return;  
+    const list = document.getElementById("ordersList");  
+    list.replaceChildren();  
+  
+    if (!orders.length) {  
+        list.innerHTML = "<p>ยังไม่มีคำสั่งซื้อ</p>";  
+    } else {
+        [...orders].reverse().forEach(order => {  
+            const item = document.createElement("div");  
+            item.className = "order-item";  
+            item.innerHTML = `
+                <strong>#${order.id} - ${order.product}</strong>
+                <p>👤 ลูกค้า: ${order.buyer} | 💵 ราคา: ฿${order.price}</p>
+                <small>⏰ เวลา: ${order.time}</small>
+            `;  
+            list.appendChild(item);  
+        });  
+    }
+  
+    document.getElementById("ordersModal").classList.add("show");  
+}  
+
+// ฟังก์ชั่นช่วยย่อขนาดย่อไฟล์รูปภาพอัตโนมัติไม่ให้พังง่าย
+function compressAndReadImage(file) {  
+    return new Promise((resolve, reject) => {  
+        const reader = new FileReader();  
+        reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                let width = img.width;
+                let height = img.height;
+                const maxDim = 600; // ย่อขนาดความกว้าง/สูงไม่เกิน 600px
+                
+                if (width > maxDim || height > maxDim) {
+                    if (width > height) {
+                        height = Math.round((height * maxDim) / width);
+                        width = maxDim;
+                    } else {
+                        width = Math.round((width * maxDim) / height);
+                        height = maxDim;
+                    }
+                }
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL("image/jpeg", 0.7)); // บีบอัดรูปภาพให้ขนาดเบามาก
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);  
+    });  
+}  
+
+function goProducts() {  
+    document.getElementById("products").scrollIntoView({ behavior:"smooth" });  
+}  
+
+function goContacts() {  
+    document.getElementById("contacts").scrollIntoView({ behavior:"smooth" });  
+}  
+
+applySettings();  
+renderProducts();  
+updateWalletDisplay();  
+</script>  
+</body>  
+</html>
